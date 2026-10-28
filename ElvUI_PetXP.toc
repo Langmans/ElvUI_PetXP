@@ -1,0 +1,14 @@
+## Interface: 11509, 16001, 20506, 38002, 50504, 120100, 120105
+## Title: |cff1784d1ElvUI|r Pet XP
+## Notes: Adds the pet's name, loyalty and level to ElvUI's Pet Experience bar, hides it while the pet is at your level, and opens the pet page on a click.
+## Author: Langmans
+## Version: @project-version@
+## RequiredDeps: ElvUI
+## X-License: MIT
+## IconTexture: Interface\Icons\Ability_Hunter_BeastTraining
+
+Locales\enUS.lua
+Pet.lua
+Click.lua
+Bar.lua
+Options.lua

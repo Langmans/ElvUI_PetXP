@@ -1,0 +1,8 @@
+package-as: ElvUI_PetXP
+
+ignore:
+  - annotations
+  - coverage
+  - tests
+  - elvui_petxp-dev-1.rockspec
+  - stylua.toml
