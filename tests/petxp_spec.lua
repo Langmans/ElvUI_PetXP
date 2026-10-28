@@ -221,16 +221,31 @@ describe("a click on the bar", function()
 end)
 
 describe("the options", function()
-    it("adds three switches to ElvUI's Pet Experience page", function()
+    it("are a page of their own in ElvUI's options, with three switches", function()
         local client = NewClient()
         client:LoadOptions()
-        local group = ElvUI[1].Options.args.databars.args.petExperience.args.petXP
-        assert.equal("group", group.type)
-        assert.is_true(group.inline)
+        local page = ElvUI[1].Options.args.ElvUI_PetXP
+        assert.equal("group", page.type)
+        assert.is_nil(page.inline)
+        assert.truthy(page.name:find("Pet XP", 1, true))
+        assert.is_string(page.args.desc.name)
         for _, key in ipairs({ "petInfo", "hideAtPlayerLevel", "clickOpensPet" }) do
-            assert.equal("toggle", group.args[key].type)
-            assert.is_string(group.args[key].name)
+            assert.equal("toggle", page.args[key].type)
+            assert.is_string(page.args[key].name)
         end
+        assert.is_nil(ElvUI[1].Options.args.databars.args.petExperience.args.petXP, "no box on ElvUI's page too")
+    end)
+
+    it("set the bar's settings and update the bar", function()
+        local client = NewClient({ pet = { name = "Shadow", level = 10, xp = 50, max = 100 } })
+        client:LoadOptions()
+        local page = ElvUI[1].Options.args.ElvUI_PetXP
+        local info = { "ElvUI_PetXP", "petInfo" }
+        assert.is_true(page.get(info))
+        page.set(info, false)
+        assert.is_false(client.bar.db.petInfo)
+        assert.equal("50%", client:BarText())
+        assert.equal(1, #client:called("UpdateAll"))
     end)
 
     it("are on by default", function()

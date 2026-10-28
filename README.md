@@ -13,9 +13,9 @@ Wrath, WoW: Forever); this plugin adds to that bar instead of making another:
 - **The tooltip** also gives the pet's name, level and loyalty.
 - **A left click** opens the pet page of the character window, or closes it.
 
-Each is a switch in ElvUI's options: `/ec` > Data Bars > Pet Experience, in the
-Pet XP box. Everything else about the bar (size, text format, colour, mover) stays
-ElvUI's own.
+Each is a switch on the plugin's own page in ElvUI's options (`/ec`, Pet XP among
+the plugins in the side bar). Everything else about the bar (size, text format,
+colour, mover) stays ElvUI's own, under DataBars > Pet Experience.
 
 It loads on every client ElvUI runs on. Where ElvUI has no Pet Experience bar
 (retail, Mists of Pandaria, or a character that is not a hunter) it does nothing.
@@ -31,12 +31,14 @@ It loads on every client ElvUI runs on. Where ElvUI has no Pet Experience bar
   (`C_EventUtils.IsEventValid`).
 - The settings live in ElvUI's profile beside the bar's own
   (`E.db.databars.petExperience.petInfo`, `hideAtPlayerLevel`, `clickOpensPet`),
-  with their defaults added to ElvUI's `P`. `Options.lua` adds the box to ElvUI's
-  page for the bar, whose get and set already handle any key.
+  with their defaults added to ElvUI's `P`. `Options.lua` adds the plugin's page
+  to ElvUI's options (`E.Options.args.ElvUI_PetXP`, which ElvUI lists among the
+  plugins); a switch updates the bar at once.
 - `Pet.lua` reads the pet. Every value goes through a check first, since a client
-  may hide one (`issecretvalue`). Loyalty is worded per client: Classic Era
-  `(Loyalty Level 2) Unruly`, Burning Crusade `Loyalty Level 2 (Unruly)`, WoW:
-  Forever `Unruly` (`C_PetInfo.GetPetLoyalty`). Without a number the rank comes from
+  may hide one (`issecretvalue`). The classic clients give loyalty as one text from
+  their PetLoyalty table, `(Loyalty Level 2) Unruly`; a name in brackets,
+  `Loyalty Level 2 (Unruly)`, is read too; WoW: Forever gives the bare name
+  (`C_PetInfo.GetPetLoyalty`). Without a number the rank comes from
   the training points, which total pet level × (rank − 1).
 - `Click.lua`: the classic clients have a Pet tab (`ToggleCharacter("PetPaperDollFrame")`);
   WoW: Forever's character window is built like retail's, with the pet as a pane in

@@ -1,10 +1,14 @@
--- The plugin's switches, in a box on ElvUI's own options page for the bar (Data Bars > Pet
--- Experience). That page's get and set read and write the bar's settings by the option's key and
--- update the bar, so the box needs neither.
+-- The plugin's page in ElvUI's options, among the plugins in its side bar like any other: the
+-- three switches. They are kept beside the bar's own settings (Bar.lua, ns.db); the bar's size,
+-- text format and colour stay on ElvUI's Data Bars > Pet Experience page, which the page names.
 
 local _, ns = ... ---@type string, ElvUIPetXPNamespace
 local E = ElvUI[1]
 local L = LibStub("AceLocale-3.0"):GetLocale("ElvUI_PetXP")
+local DB = E:GetModule("DataBars")
+
+-- The plugin's name in the side bar, in the hunter's class colour.
+local TITLE = "|cffaad372%s|r"
 
 ---A switch on the page.
 ---@param order number
@@ -16,12 +20,23 @@ end
 
 ---LibElvUIPlugin calls this once ElvUI's options are loaded.
 function ns.InsertOptions()
-    E.Options.args.databars.args.petExperience.args.petXP = {
+    E.Options.args.ElvUI_PetXP = {
         type = "group",
-        inline = true,
-        order = 100,
-        name = L.OPTIONS,
+        name = TITLE:format(L.OPTIONS),
+        ---@param info string[] AceConfig's path to the option; its last part is the setting's key
+        ---@return boolean
+        get = function(info)
+            return ns.db()[info[#info]] --[[@as boolean]]
+        end,
+        ---@param info string[]
+        ---@param value boolean
+        set = function(info, value)
+            ns.db()[info[#info]] = value
+            DB:PetExperienceBar_Update()
+            DB:UpdateAll()
+        end,
         args = {
+            desc = { type = "description", order = 0, name = L.OPTIONS_DESC },
             petInfo = Toggle(1, "PET_INFO"),
             hideAtPlayerLevel = Toggle(2, "HIDE_AT_PLAYER_LEVEL"),
             clickOpensPet = Toggle(3, "CLICK_OPENS_PET"),

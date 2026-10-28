@@ -26,6 +26,7 @@ ElvUI = nil
 ---@field db {petExperience: ElvUIPetXPSettings}
 ---@field StatusBars {PetExperience: ElvUIDataBar?}
 ---@field PetExperienceBar_Update fun(self: ElvUIDataBars)
+---@field UpdateAll fun(self: ElvUIDataBars) applies every data bar's size, font and look again
 
 ---The Pet Experience bar's settings, the plugin's three among them.
 ---@class ElvUIPetXPSettings

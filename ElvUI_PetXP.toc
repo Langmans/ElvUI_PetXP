@@ -1,5 +1,5 @@
 ## Interface: 11509, 16001, 20506, 38002, 50504, 120100, 120105
-## Title: |cff1784d1ElvUI|r Pet XP
+## Title: |cff1784d1ElvUI|r |cffaad372Pet XP|r
 ## Notes: Adds the pet's name, loyalty and level to ElvUI's Pet Experience bar, hides it while the pet is at your level, and opens the pet page on a click.
 ## Author: Langmans
 ## Version: @project-version@

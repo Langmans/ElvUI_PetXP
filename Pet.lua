@@ -2,9 +2,9 @@
 -- hunter's level (it gains no experience then until the hunter levels). Every value goes through
 -- Plain first: a client may hide a value (a secret value), which cannot be compared or joined.
 --
--- Loyalty is worded differently per client: Classic Era "(Loyalty Level 2) Unruly", Burning
--- Crusade "Loyalty Level 2 (Unruly)", WoW: Forever the name alone ("Unruly"); a bare number is
--- taken as the rank. Without a number in it the rank comes from the training points, which total
+-- The classic clients give loyalty as one text from their PetLoyalty table, "(Loyalty Level 2)
+-- Unruly"; a name in brackets, "Loyalty Level 2 (Unruly)", is read too; WoW: Forever gives the
+-- name alone ("Unruly"); a bare number is taken as the rank. Without a number in it the rank comes from the training points, which total
 -- pet level * (rank - 1), when they divide evenly. Clients after Burning Crusade have no loyalty.
 
 local _, ns = ... ---@type string, ElvUIPetXPNamespace
