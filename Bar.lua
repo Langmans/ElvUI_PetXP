@@ -42,7 +42,8 @@ function M:Update()
     local bar = DB.StatusBars.PetExperience --[[@as ElvUIDataBar]]
     if not bar:IsShown() or not ns.db().petInfo then return end
     local own = bar.text:GetText()
-    bar.text:SetText(own and own ~= "" and (PetInfo() .. " - " .. own) or PetInfo())
+    -- A colon, not ElvUI's " - ": its own text goes on with dashes ("72 - 3%").
+    bar.text:SetText(own and own ~= "" and (PetInfo() .. ": " .. own) or PetInfo())
 end
 
 ---Another update when something the text or the hiding depends on changed.

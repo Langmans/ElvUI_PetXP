@@ -5,7 +5,7 @@ where pets gain experience (Classic Era and Season of Discovery, Burning Crusade
 Wrath, WoW: Forever); this plugin adds to that bar instead of making another:
 
 - **The pet's name, loyalty and level** before the bar's text:
-  `Shadow, Unruly, 10 - 50%`. The loyalty name is coloured by its rank, from
+  `Shadow, Unruly, 10: 72 - 3% (1.8K)`. The loyalty name is coloured by its rank, from
   green at Rebellious to purple at Best Friend.
 - **Hidden while the pet is at your level.** A pet at your level gains no
   experience until you level; ElvUI itself only hides the bar at the maximum

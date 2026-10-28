@@ -11,17 +11,17 @@ end
 describe("the bar's text", function()
     it("puts the pet's name, loyalty and level before ElvUI's own text on Classic Era", function()
         local client = NewClient({ pet = cat({ loyalty = "(Loyalty Level 2) Unruly" }) })
-        assert.equal("Shadow, Unruly, 10 - 50%", client:BarText())
+        assert.equal("Shadow, Unruly, 10: 50%", client:BarText())
     end)
 
     it("reads Burning Crusade's wording, the name in brackets", function()
         local client = NewClient({ client = "tbc", pet = cat({ loyalty = "Loyalty Level 4 (Dependable)" }) })
-        assert.equal("Shadow, Dependable, 10 - 50%", client:BarText())
+        assert.equal("Shadow, Dependable, 10: 50%", client:BarText())
     end)
 
     it("reads WoW: Forever's bare loyalty name", function()
         local client = NewClient({ client = "forever", pet = cat({ loyalty = "Faithful", points = 40 }) })
-        assert.equal("Shadow, Faithful, 10 - 50%", client:BarText())
+        assert.equal("Shadow, Faithful, 10: 50%", client:BarText())
     end)
 
     it("colours the loyalty name by its rank", function()
@@ -33,7 +33,7 @@ describe("the bar's text", function()
 
     it("leaves loyalty out where the client has none", function()
         local client = NewClient({ client = "forever", pet = cat({ loyalty = nil }) })
-        assert.equal("Shadow, 10 - 50%", client:BarText())
+        assert.equal("Shadow, 10: 50%", client:BarText())
     end)
 
     it("is the pet info alone when ElvUI shows no text of its own", function()
@@ -53,7 +53,7 @@ describe("the bar's text", function()
     it("leaves out what the client hides", function()
         local client =
             NewClient({ pet = cat({ loyalty = "(Loyalty Level 2) Unruly" }), secret = { name = true, loyalty = true } })
-        assert.equal("Pet, 10 - 50%", client:BarText())
+        assert.equal("Pet, 10: 50%", client:BarText())
     end)
 end)
 
@@ -134,10 +134,10 @@ describe("updating the text", function()
         local client = NewClient({ pet = cat({ loyalty = "(Loyalty Level 2) Unruly" }) })
         client.pet.name, client.pet.loyalty, client.pet.level = "Claw", "(Loyalty Level 3) Submissive", 11
         client:Fire("UNIT_NAME_UPDATE", "pet")
-        assert.equal("Claw, Submissive, 11 - 50%", client:BarText())
+        assert.equal("Claw, Submissive, 11: 50%", client:BarText())
         client.pet.loyalty = "(Loyalty Level 4) Dependable"
         client:Fire("UNIT_PET_TRAINING_POINTS", "player")
-        assert.equal("Claw, Dependable, 11 - 50%", client:BarText())
+        assert.equal("Claw, Dependable, 11: 50%", client:BarText())
     end)
 
     it("ignores another unit's events", function()
@@ -145,7 +145,7 @@ describe("updating the text", function()
         client.pet.name = "Claw"
         client:Fire("UNIT_NAME_UPDATE", "target")
         client:Fire("UNIT_LEVEL", "target")
-        assert.equal("Shadow, 10 - 50%", client:BarText())
+        assert.equal("Shadow, 10: 50%", client:BarText())
     end)
 
     it("registers only the events the client knows", function()
