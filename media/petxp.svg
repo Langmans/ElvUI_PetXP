@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="880" height="330" font-family="Verdana, Segoe UI, Arial, sans-serif" font-size="12">
+  <title>ElvUI's Pet Experience bar without and with ElvUI Pet XP: the pet's name, loyalty and level before the text, the tooltip lines, the bar hidden while the pet is at your level, and the loyalty colours</title>
+  <defs>
+    <linearGradient id="tt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1028" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#050918" stop-opacity="0.96"/>
+    </linearGradient>
+    <style>
+      .col { fill: #d8d8e0; font-size: 14px; font-weight: bold; }
+      .label { fill: #8a8fa3; font-size: 11px; }
+      .frame { fill: #0d0d0d; stroke: #000000; stroke-width: 1; }
+      .fill { fill: #ffff69; fill-opacity: 0.8; }
+      .bg { fill: #ffff69; fill-opacity: 0.12; }
+      .text { fill: #ffffff; font-size: 11px; text-anchor: middle; paint-order: stroke; stroke: #000000; stroke-width: 2.5; }
+      .hidden { fill: none; stroke: #5a5f70; stroke-width: 1; stroke-dasharray: 4 3; }
+      .hiddenText { fill: #5a5f70; font-size: 11px; text-anchor: middle; }
+      .box { fill: url(#tt); stroke: #8c8c8c; stroke-width: 2; }
+      .tt { fill: #ffffff; }
+      .ttRight { fill: #ffffff; text-anchor: end; }
+      .ttGrey { fill: #8a8fa3; font-style: italic; }
+      .swatchText { fill: #d8d8e0; font-size: 11px; }
+    </style>
+  </defs>
+  <rect width="880" height="330" rx="12" fill="#1b1d26"/>
+
+  <text class="col" x="20" y="36">ElvUI on its own</text>
+  <text class="col" x="450" y="36">With ElvUI Pet XP</text>
+
+  <!-- The Pet Experience bar: ElvUI's text, and the plugin's name, loyalty and level before it -->
+  <rect class="frame" x="20" y="52" width="410" height="20"/>
+  <rect class="bg" x="21" y="53" width="408" height="18"/>
+  <rect class="fill" x="21" y="53" width="12" height="18"/>
+  <text class="text" x="225" y="66">72 - 3% (1.8K)</text>
+
+  <rect class="frame" x="450" y="52" width="410" height="20"/>
+  <rect class="bg" x="451" y="53" width="408" height="18"/>
+  <rect class="fill" x="451" y="53" width="12" height="18"/>
+  <text class="text" x="655" y="66">Shadow, <tspan fill="#45ab66">Unruly</tspan>, 10: 72 - 3% (1.8K)</text>
+
+  <!-- The tooltip: ElvUI's own lines, then the pet's -->
+  <text class="label" x="450" y="98">The tooltip, and a left click opens the pet page</text>
+  <rect class="box" x="450" y="108" width="260" height="92" rx="4"/>
+  <text class="ttGrey" x="462" y="130">ElvUI's own lines</text>
+  <text class="tt" x="462" y="166">Shadow</text><text class="ttRight" x="698" y="166">Level 10</text>
+  <text class="tt" x="462" y="184">Loyalty</text><text class="ttRight" x="698" y="184" fill="#45ab66">Unruly</text>
+
+  <!-- A pet at the hunter's level gains no experience: ElvUI keeps the bar, the plugin hides it -->
+  <text class="label" x="20" y="232">Hunter level 12, pet level 12: the pet gains nothing until you level</text>
+  <rect class="frame" x="20" y="242" width="410" height="20"/>
+  <rect class="bg" x="21" y="243" width="408" height="18"/>
+  <rect class="fill" x="21" y="243" width="306" height="18"/>
+  <text class="text" x="225" y="256">2,295 - 75% (765)</text>
+
+  <rect class="hidden" x="450" y="242" width="410" height="20"/>
+  <text class="hiddenText" x="655" y="256">hidden until you level</text>
+
+  <!-- The loyalty colours, rank 1 to 6 -->
+  <g transform="translate(20,290)">
+    <rect x="0" width="14" height="14" fill="#4db340"/><text class="swatchText" x="20" y="11">Rebellious</text>
+    <rect x="120" width="14" height="14" fill="#45ab66"/><text class="swatchText" x="140" y="11">Unruly</text>
+    <rect x="240" width="14" height="14" fill="#409e8c"/><text class="swatchText" x="260" y="11">Submissive</text>
+    <rect x="370" width="14" height="14" fill="#4087b3"/><text class="swatchText" x="390" y="11">Dependable</text>
+    <rect x="500" width="14" height="14" fill="#4a6bc4"/><text class="swatchText" x="520" y="11">Faithful</text>
+    <rect x="620" width="14" height="14" fill="#594dcc"/><text class="swatchText" x="640" y="11">Best Friend</text>
+  </g>
+</svg>

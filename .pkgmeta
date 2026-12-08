@@ -3,6 +3,7 @@ package-as: ElvUI_PetXP
 ignore:
   - annotations
   - coverage
+  - media
   - tests
   - elvui_petxp-dev-1.rockspec
   - stylua.toml

@@ -13,6 +13,8 @@ Wrath, WoW: Forever); this plugin adds to that bar instead of making another:
 - **The tooltip** also gives the pet's name, level and loyalty.
 - **A left click** opens the pet page of the character window, or closes it.
 
+![ElvUI's Pet Experience bar on its own and with the plugin: the pet's name, loyalty and level before ElvUI's text, the pet's lines in the tooltip, the bar hidden while the pet is at your level, and the six loyalty colours.](media/petxp.svg)
+
 Each is a switch on the plugin's own page in ElvUI's options (`/ec`, Pet XP among
 the plugins in the side bar). Everything else about the bar (size, text format,
 colour, mover) stays ElvUI's own, under DataBars > Pet Experience.
