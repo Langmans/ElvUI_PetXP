@@ -26,7 +26,10 @@ function ns.OpenPetPage(_, button)
         return
     end
     local index = PetSidebar()
-    if not index then return end
+    if not index then
+        ns.Log("click", "pet page", "not on this client")
+        return
+    end
     local pane = GetPaperDollSideBarFrame(index)
     if pane and pane:IsVisible() then
         HideUIPanel(CharacterFrame)

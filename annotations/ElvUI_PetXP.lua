@@ -50,12 +50,20 @@ ElvUI = nil
 ---@class LibElvUIPlugin
 ---@field RegisterPlugin fun(self: LibElvUIPlugin, name: string, callback: fun())
 
+---_DebugLog's global (a window of log tabs); nil when it is not loaded.
+---@class DebugLogApi
+---@field DebugLog fun(tab: string, format: string, ...: string) adds a line to the tab, made on first use
+
+---@type DebugLogApi?
+DLAPI = nil
+
 ---The addon's namespace.
 ---@class ElvUIPetXPNamespace
 ---@field Pet ElvUIPetXPPet
 ---@field db fun(): ElvUIPetXPSettings
 ---@field OpenPetPage fun(frame: Frame, button: string)
 ---@field InsertOptions fun()
+---@field Log fun(category: string, text: string, problem: string?)
 
 ---WoW: Forever's (and retail's) pet pane in the paper doll's side bar, an entry of PAPERDOLL_SIDEBARS.
 ---@type table

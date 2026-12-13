@@ -68,7 +68,11 @@ function M:Initialize()
     LibStub("LibElvUIPlugin-1.0"):RegisterPlugin(addon, ns.InsertOptions)
     local bar = DB.StatusBars.PetExperience
     -- No bar: not a hunter, or a client where pets gain no experience.
-    if not bar then return end
+    if not bar then
+        ns.Log("start", "Pet Experience bar", "not in ElvUI here")
+        return
+    end
+    ns.Log("start", "Pet Experience bar")
 
     local shouldHide = bar.ShouldHide
     ---@return boolean

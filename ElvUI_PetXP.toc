@@ -4,10 +4,12 @@
 ## Author: Langmans
 ## Version: @project-version@
 ## RequiredDeps: ElvUI
+## OptionalDeps: _DebugLog
 ## X-License: MIT
 ## IconTexture: Interface\Icons\Ability_Hunter_BeastTraining
 
 Locales\enUS.lua
+Debug.lua
 Pet.lua
 Click.lua
 Bar.lua

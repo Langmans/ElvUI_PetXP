@@ -45,6 +45,8 @@ It loads on every client ElvUI runs on. Where ElvUI has no Pet Experience bar
 - `Click.lua`: the classic clients have a Pet tab (`ToggleCharacter("PetPaperDollFrame")`);
   WoW: Forever's character window is built like retail's, with the pet as a pane in
   the paper doll's side bar (`PaperDollFrame_SetSidebar`).
+- `Debug.lua`: with _DebugLog installed, logs whether the bar and the pet page were
+  found, in a tab of its own under `/dl`.
 
 ## Development
 
