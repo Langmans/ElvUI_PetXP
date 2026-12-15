@@ -2,7 +2,13 @@
 
 An ElvUI plugin for hunters. ElvUI already has a Pet Experience bar on the clients
 where pets gain experience (Classic Era and Season of Discovery, Burning Crusade,
-Wrath, WoW: Forever); this plugin adds to that bar instead of making another:
+Wrath, WoW: Forever); this plugin adds to that bar instead of making another.
+
+> [!NOTE]
+> **Inspiration:** my EUI-PetXP, a pet experience bar for EllesmereUI. This brings the same to
+> ElvUI, on the bar ElvUI already has.
+
+What it adds:
 
 - **The pet's name, loyalty and level** before the bar's text:
   `Shadow, Unruly, 10: 72 - 3% (1.8K)`. The loyalty name is coloured by its rank, from
