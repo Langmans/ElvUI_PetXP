@@ -28,6 +28,10 @@ colour, mover) stays ElvUI's own, under DataBars > Pet Experience.
 It loads on every client ElvUI runs on. Where ElvUI has no Pet Experience bar
 (retail, Mists of Pandaria, or a character that is not a hunter) it does nothing.
 
+## Options
+
+![The options of Pet XP: Pet name, loyalty and level; Hide at your level; Click opens the pet page](media/options.svg)
+
 ## How it works
 
 - `Bar.lua` is the plugin's ElvUI module. After ElvUI's DataBars module made the bar,
